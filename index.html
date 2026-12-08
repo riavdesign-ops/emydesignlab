@@ -244,6 +244,9 @@ html{-webkit-tap-highlight-color:transparent}
 .pclose:hover{background:var(--ink);color:#fafafa}
 @keyframes op{from{opacity:0}to{opacity:1}}
 .closing .pre{display:block;font-family:'Schibsted Grotesk',sans-serif;font-size:clamp(15px,1.5vw,17px);line-height:1.6;color:var(--muted);max-width:44ch;margin:0 auto 22px}
+.closing .one{display:inline-block;white-space:nowrap}
+.closing{max-width:none!important;font-size:min(clamp(28px,3.8vw,44px),calc((100vw - 60px) / 14.6))!important}
+.closing .pre{font-size:clamp(15px,1.5vw,17px)!important}
 /* what's on, stacked */
 .band .in{flex-direction:column;align-items:center;gap:14px}
 /* what's on, two lines each */
@@ -256,7 +259,7 @@ html{-webkit-tap-highlight-color:transparent}
 <section class="sec col" id="emy" aria-labelledby="h-emy">
   <h1 class="mid" id="h-emy">EMY is where creative intelligence is built.</h1>
   <p class="lead">A curriculum disguised as a conversation. Designers from every discipline meet to learn the stories behind great design, hear how other designers think, and share what each of them sees.</p>
-  <p class="key">IQ reasons. EQ connects. Creative intelligence notices relationships, questions assumptions and connects ideas across disciplines.</p>
+  <p class="key">IQ reasons. EQ connects.<br>Creative intelligence notices relationships, questions assumptions and connects ideas across disciplines.</p>
   <details class="philo" id="philosophy">
     <summary><span class="op">Read the philosophy</span><span class="cl">Close the philosophy</span></summary>
     <div class="pbody">
@@ -387,7 +390,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
 </section>
 
 <section class="sec" style="padding-top:0">
-  <p class="closing"><span class="pre">A garment touches a body. A building shapes behaviour. An image influences perception.</span><span class="nw">Design is too intimate for indifference.</span><br><span class="nw">Come to be different.</span> <span class="nw">See different.</span> <span class="nw">Leave different.</span></p>
+  <p class="closing"><span class="pre">A garment touches a body. A building shapes behaviour. An image influences perception.</span><span class="one">Design is too intimate for indifference.</span><br><span class="nw">Come to be different.</span> <span class="nw">See different.</span> <span class="nw">Leave different.</span></p>
 </section>
 
 </main>
