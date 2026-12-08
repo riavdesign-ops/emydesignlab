@@ -85,7 +85,7 @@ a{color:inherit}
     <a class="enq" href="mailto:hello@emydesignlab.com?subject=EMY%20enquiry">Email to enquire</a>
   </div>
   <nav class="drawer" id="drawer" aria-label="Main">
-    <a href="#emy">EMY</a><a href="#does">What EMY does</a><a href="#why">Why</a><a href="#method">The circle</a><a href="#changes">What changes</a><a href="#who">Who it's for</a><a href="#rooms">The rooms</a><a href="#focus">Eight ways in</a><a href="#enquire">Begin a conversation</a>
+    <a href="#emy">EMY</a><a href="#philosophy" data-open>The philosophy</a><a href="#eye">The thinking eye</a><a href="#method">The circle</a><a href="#changes">What changes</a><a href="#who">Who it's for</a><a href="#rooms">The rooms</a><a href="#focus">Eight ways in</a><a href="#enquire">Begin a conversation</a>
   </nav>
 </header>
 
@@ -229,6 +229,21 @@ html{-webkit-tap-highlight-color:transparent}
 .soc{display:flex;justify-content:center;gap:22px;margin:12px 0 0}
 .soc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);font-size:13px}
 .soc a:hover{color:var(--wine);border-color:var(--wine)}
+.lead{font-size:clamp(17px,1.6vw,19px);line-height:1.6;margin-top:22px!important}
+#emy .key{font-size:clamp(22px,2.3vw,28px);max-width:30ch;margin:30px auto 0!important;font-style:normal;line-height:1.3}
+.philo{margin-top:34px;text-align:center}
+.philo summary{list-style:none;display:inline-block;cursor:pointer;font-size:14px;font-weight:500;letter-spacing:.02em;padding:12px 22px;border:1px solid var(--ink);transition:background .25s,color .25s}
+.philo summary::-webkit-details-marker{display:none}
+.philo summary:hover{background:var(--ink);color:#fafafa}
+.philo .cl{display:none}.philo[open] .op{display:none}.philo[open] .cl{display:inline}
+.pbody{text-align:center;padding-top:clamp(36px,5vw,60px);animation:op .5s ease}
+.pbody h2{margin-bottom:20px}
+.pbody p{text-align:center}
+.pdiv{width:40px;height:1px;background:#cfcac4;margin:clamp(40px,5vw,64px) auto}
+.pclose{margin-top:44px;font:500 14px 'Schibsted Grotesk',sans-serif;background:none;border:1px solid var(--ink);padding:12px 22px;cursor:pointer;color:var(--ink)}
+.pclose:hover{background:var(--ink);color:#fafafa}
+@keyframes op{from{opacity:0}to{opacity:1}}
+.closing .pre{display:block;font-family:'Schibsted Grotesk',sans-serif;font-size:clamp(15px,1.5vw,17px);line-height:1.6;color:var(--muted);max-width:44ch;margin:0 auto 22px}
 /* what's on, stacked */
 .band .in{flex-direction:column;align-items:center;gap:14px}
 /* what's on, two lines each */
@@ -240,10 +255,38 @@ html{-webkit-tap-highlight-color:transparent}
 </style>
 <section class="sec col" id="emy" aria-labelledby="h-emy">
   <h1 class="mid" id="h-emy">EMY is where creative intelligence is built.</h1>
-  <p>It is where the thinking happens, before anything is made. Seeing the connections between an idea and its history, one discipline and another, one person and the next, and knowing which ones are worth following.</p>
+  <p class="lead">A curriculum disguised as a conversation. Designers from every discipline meet to learn the stories behind great design, hear how other designers think, and share what each of them sees.</p>
+  <p class="key">IQ reasons. EQ connects. Creative intelligence notices relationships, questions assumptions and connects ideas across disciplines.</p>
+  <details class="philo" id="philosophy">
+    <summary><span class="op">Read the philosophy</span><span class="cl">Close the philosophy</span></summary>
+    <div class="pbody">
+      <h2 class="mid">Where it begins</h2>
+      <p>EMY is where the thinking happens, before anything is made. Seeing the connections between an idea and its history, one discipline and another, one person and the next, and knowing which ones are worth following.</p>
   <p>In 1966, the Italian designer Bruno Munari wrote <i>Design as Art</i>, a book built on a simple conviction. Creativity is not a gift handed to a lucky few. It is something you practise, until it becomes the way you think.</p>
   <p>Munari spent his life connecting things that were supposed to stay apart. He painted, sculpted, designed lamps, wrote children's books with holes cut through the pages, and built what he called useless machines. Picasso is said to have called him the new Leonardo. Through all of it he held one belief, that art should never be separated from life, and that a thing beautiful to look at but bad to use had no reason to exist.</p>
   <p class="key">Sixty years on, the questions are the same. None of this is new. That's the point.</p>
+      <div class="pdiv"></div>
+      <h2 class="mid" id="h-does">Most design is judged by what it makes.<br>EMY is interested in <span class="nw">what comes before.</span> <span class="tl">The thinking.</span></h2>
+  <p>How distant ideas find each other, and how the essential is separated from the rest. Here, designers share a table and discover how differently each of them reasons. Ideas cross from one field into another, assumptions are taken apart and rebuilt, and a sharper, more spacious kind of intelligence slowly takes shape.</p>
+  <p>Attention, inquiry, imagination and discernment are treated not as talents, but as capacities that grow. Over time they stop being an exercise and become a habit.</p>
+      <div class="pdiv"></div>
+      <h2 class="mid">Between disciplines</h2>
+      <p>Specialization creates expertise. But expertise alone does not guarantee imagination.</p>
+      <p class="key">EMY is not interested in removing disciplines. It is interested in what becomes possible between them.</p>
+      <div class="pdiv"></div>
+      <h2 class="mid" id="h-why">The eye never lies. It only goes quiet.</h2>
+  <p>Every era hands designers a new tool and the same old problem. The printing press, the camera, the computer, and now machines that can produce an image, a film or an entire brand in seconds. Each one made making easier. None of them made seeing any easier. That part has always had to be learned.</p>
+  <p>The Bauhaus designer and teacher Josef Albers understood this better than most. Asked by a student what he hoped to teach, he answered, in halting English, “to make open their eyes.” He spent years showing his students that a colour changes depending on what sits beside it, and that nothing is ever seen alone.</p>
+  <p>That is the thinking eye. Not talent, and not taste, but a way of seeing that notices context, connection and consequence, and grows stronger the more it is used.</p>
+  <p>That's why EMY exists. When anything can be generated on demand, it becomes easy to stop looking closely and simply choose from whatever appears. EMY slows that moment down, long enough for the seeing to happen.</p>
+      <p class="key">The question is not only what can be made, but what should be made, why and for whom.</p>
+      <div class="pdiv"></div>
+      <h2 class="mid">What grows</h2>
+      <p>Over time, the record of each experience shows a mind learning to notice more and to read the world around an idea. It begins to find the reason beneath things, and to see what a choice sets in motion. It learns to borrow from other fields, and to know when to stop.</p>
+      <p class="key">There is no final version of a creative mind.</p>
+      <button class="pclose" type="button">Close the philosophy</button>
+    </div>
+  </details>
 </section>
 
 <div class="deckwrap">
@@ -256,24 +299,18 @@ html{-webkit-tap-highlight-color:transparent}
   <p class="tap">tap to turn it over</p>
 </div>
 
-<section class="sec col" id="does" aria-labelledby="h-does">
-  <h2 class="mid" id="h-does">Most design is judged by what it makes.<br>EMY is interested in <span class="nw">what comes before.</span> <span class="tl">The thinking.</span></h2>
-  <p>How distant ideas find each other, and how the essential is separated from the rest. Here, designers share a table and discover how differently each of them reasons. Ideas cross from one field into another, assumptions are taken apart and rebuilt, and a sharper, more spacious kind of intelligence slowly takes shape.</p>
-  <p>Attention, inquiry, imagination and discernment are treated not as talents, but as capacities that grow. Over time they stop being an exercise and become a habit.</p>
-</section>
 
-<section class="sec col" id="why" aria-labelledby="h-why" style="padding-top:0">
-  <h2 class="mid" id="h-why">The eye never lies. It only goes quiet.</h2>
-  <p>Every era hands designers a new tool and the same old problem. The printing press, the camera, the computer, and now machines that can produce an image, a film or an entire brand in seconds. Each one made making easier. None of them made seeing any easier. That part has always had to be learned.</p>
-  <p>The Bauhaus designer and teacher Josef Albers understood this better than most. Asked by a student what he hoped to teach, he answered, in halting English, “to make open their eyes.” He spent years showing his students that a colour changes depending on what sits beside it, and that nothing is ever seen alone.</p>
-  <p>That is the thinking eye. Not talent, and not taste, but a way of seeing that notices context, connection and consequence, and grows stronger the more it is used.</p>
-  <p>That's why EMY exists. When anything can be generated on demand, it becomes easy to stop looking closely and simply choose from whatever appears. EMY slows that moment down, long enough for the seeing to happen.</p>
+
+
+
+<section class="sec col" id="eye" aria-labelledby="h-eye">
+  <h2 class="mid" id="h-eye">Looking is an act of the eye. Seeing is an act of intelligence.</h2>
+  <p>Making has never been easier. Seeing is another matter. The thinking eye is at work when an architect studies the structure of a leaf, when a filmmaker borrows from painting, when a fashion designer finds a language in mathematics, or when a child questions something an adult has stopped noticing.</p>
 </section>
 
 <section class="sec col" id="method" aria-labelledby="h-method" style="padding-top:0">
   <h2 class="mid" id="h-method">Creativity doesn't move in a straight line.</h2>
-  <p>Neither does EMY. Everything here, from the Living Room to a full Intensive, moves through the same circle of four turns. Each turn carries something into the next, and the last opens straight back onto the first.</p>
-  <p>The circle is meant to be travelled more than once. Every time around, the mind goes a little further, and returns with something it didn't have before.</p>
+  <p>Neither does EMY. Everything here, from the Living Room to a full Intensive, moves through the same circle of four turns. Every time around, the mind goes a little further.</p>
 </section>
 
 <div class="deckwrap">
@@ -288,23 +325,20 @@ html{-webkit-tap-highlight-color:transparent}
 
 <section class="sec col" id="changes" aria-labelledby="h-changes">
   <h2 class="mid" id="h-changes">What changes</h2>
-  <p>At the end of every EMY experience, two pieces of work sit side by side. Both answer the same brief. One was made at the very beginning, the other at the very end, and the distance between them tells the story.</p>
-  <p>That story is filled in along the way. Every choice finds its place in the Decision Log, and every idea set aside goes into the Rejection Drawer, because what is let go of reveals as much as what is kept.</p>
-  <p>Over time, those pages show a mind learning to notice more and to read the world around an idea. It begins to find the reason beneath things, and to see what a choice sets in motion. It learns to borrow from other fields, and to know when to stop.</p>
-  <p class="key">What leaves the room is a record of thinking in motion.</p>
+  <p>Every EMY experience ends with two pieces of work side by side, answering the same brief, one made at the very beginning and one at the very end. Along the way, every choice goes into the Decision Log, and every idea set aside goes into the Rejection Drawer.</p>
+  <p class="key">The work is evidence. The mind is the subject.<br>What leaves the room is a record of thinking in motion.</p>
 </section>
 
 <section class="sec col" id="who" aria-labelledby="h-who" style="padding-top:0">
   <h2 class="mid" id="h-who">Who it's for</h2>
-  <p>Curiosity has a habit of being sorted into boxes. By discipline, by job title, by years of experience. EMY takes it back out.</p>
-  <p>The room is open to anyone who creates with intent. Students still finding their footing and designers with decades behind them. Filmmakers, graphic designers, architects and makers from fields that rarely meet. People who know the rules well enough to enjoy rewriting them. There are no portfolio reviews and no prerequisites, only a willingness to think in company.</p>
-  <p>EMY also works with the places that shape creative people, schools, studios and teams who want their people working more boldly, together.</p>
+  <p>A filmmaker sees time differently from an architect. A musician understands rhythm differently from a graphic designer. A historian reads a chair differently from the person who made it. What happens when those minds share a room?</p>
+  <p>The room is open to anyone who creates with intent, from students still finding their footing to designers with decades behind them, along with the schools, studios and teams that shape them. No portfolio reviews and no prerequisites, only a willingness to think in company.</p>
   <p class="key">The thinking eye is not inherited. It is built, and it can always be built further.</p>
 </section>
 
 <section class="sec" id="rooms" aria-labelledby="h-rooms" style="padding-top:0"><div class="col">
   <h2 class="mid" id="h-rooms">Pick a door. They all lead somewhere interesting.</h2>
-  <p>EMY happens in rooms of different sizes, each with its own rhythm. Some are open gatherings built around conversation, some are focused sessions of work, and some unfold over weeks for whole teams. Most people begin in the Living Room and find their way deeper from there.</p></div>
+  <p>Most people begin in the Living Room and find their way deeper from there.</p></div>
 <div class="grid g5" id="rgrid"></div>
 </section>
 
@@ -353,7 +387,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
 </section>
 
 <section class="sec" style="padding-top:0">
-  <p class="closing"><span class="nw">Design is too intimate for indifference.</span><br><span class="nw">Come to be different.</span> <span class="nw">See different.</span> <span class="nw">Leave different.</span></p>
+  <p class="closing"><span class="pre">A garment touches a body. A building shapes behaviour. An image influences perception.</span><span class="nw">Design is too intimate for indifference.</span><br><span class="nw">Come to be different.</span> <span class="nw">See different.</span> <span class="nw">Leave different.</span></p>
 </section>
 
 </main>
@@ -464,6 +498,11 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
     lay();
   });
 }
+
+(function(){const d=document.getElementById("philosophy");if(!d)return;
+ d.querySelector(".pclose").addEventListener("click",()=>{d.open=false;d.scrollIntoView({behavior:"smooth",block:"center"})});
+ document.querySelectorAll("a[data-open]").forEach(a=>a.addEventListener("click",()=>{d.open=true}));
+})();
 </script>
 </body>
 </html>
