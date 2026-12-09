@@ -82,10 +82,10 @@ a{color:inherit}
   <div class="bar">
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     <a class="logo" href="#home" aria-label="EMY Design Lab, home"><svg aria-hidden="true"><use href="#cq"/></svg></a>
-    <a class="enq" href="mailto:hello@emydesignlab.com?subject=EMY%20enquiry">Email to enquire</a>
+    <a class="enq" href="#join">Join the list</a>
   </div>
   <nav class="drawer" id="drawer" aria-label="Main">
-    <a href="#emy">EMY</a><a href="#philosophy" data-open>The philosophy</a><a href="#eye">The thinking eye</a><a href="#method">The circle</a><a href="#changes">What changes</a><a href="#who">Who it's for</a><a href="#rooms">The rooms</a><a href="#focus">Eight ways in</a><a href="#enquire">Begin a conversation</a>
+    <a href="#emy">EMY</a><a href="#philosophy" data-open>The philosophy</a><a href="#eye">The thinking eye</a><a href="#method">The circle</a><a href="#changes">What changes</a><a href="#who">Who it's for</a><a href="#rooms">The rooms</a><a href="#focus">Eight ways in</a><a href="#join">Join the list</a><a href="#faq">Questions</a><a href="#enquire">Begin a conversation</a>
   </nav>
 </header>
 
@@ -98,8 +98,8 @@ a{color:inherit}
 
 <div class="band" id="on" aria-label="What's on">
   <div class="in">
-        <div class="item"><b>The Living Room</b><div class="row"><span id="lrWhen">Saturday 16 January 2027, 11am</span><a class="luma" id="lrBtn" href="mailto:hello@emydesignlab.com?subject=Booking%3A%20The%20Living%20Room">Book a place</a></div></div>
-    <div class="item"><b>Design and Story</b><div class="row"><span>Dates in the new year.</span><a href="mailto:hello@emydesignlab.com?subject=Design%20and%20Story%20enquiry">Email to enquire</a></div></div>
+        <div class="item"><b>The Living Room</b><div class="row"><span id="lrWhen">Thursday 14 January 2027, 6pm</span><a class="luma" id="lrBtn" href="mailto:hello@emydesignlab.com?subject=Booking%3A%20The%20Living%20Room">Book a place</a></div></div>
+    <div class="item"><b>Design and Story</b><div class="row"><span>Dates in the new year.</span><a href="#join">Join the list</a></div></div>
   </div>
 </div>
 
@@ -248,6 +248,44 @@ html{-webkit-tap-highlight-color:transparent}
 .closing{max-width:none!important;font-size:min(clamp(28px,3.8vw,44px),calc((100vw - 60px) / 14.6))!important}
 .closing .pre{font-size:clamp(15px,1.5vw,17px)!important}
 @media (max-width:900px){#rgrid .sq:last-of-type:nth-of-type(odd){grid-column:1/-1;aspect-ratio:2.05/1}}
+
+/* join form */
+.jf{max-width:620px;margin:28px auto 0;text-align:left;display:flex;flex-direction:column;gap:22px}
+.jf .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fld{display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;min-width:0}
+.fld>span,.fld legend{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0}
+.fld i,.consent i{font-style:normal;color:#5B1F27}
+.jf input:not([type=checkbox]),.jf select,.jf textarea{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #cfcac4;border-radius:0;padding:8px 0;outline:none;width:100%;-webkit-appearance:none;appearance:none;transition:border-color .25s}
+.jf select{background-image:linear-gradient(45deg,transparent 50%,#8a857f 50%),linear-gradient(135deg,#8a857f 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 5px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:22px}
+.jf textarea{resize:vertical;min-height:72px}
+.jf input:focus,.jf select:focus,.jf textarea:focus{border-bottom-color:var(--ink)}
+.jf .bad{border-bottom-color:#5B1F27!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;font-size:14px;padding:8px 14px;border:1px solid #cfcac4;transition:background .25s,color .25s,border-color .25s}
+.chip input:checked+span{background:var(--ink);color:#fafafa;border-color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.55;color:#3f3b37;cursor:pointer}
+.consent input{flex:none;width:18px;height:18px;margin:3px 0 0;accent-color:#151414}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{min-height:1em;margin:0;font-size:13px;color:#5B1F27}
+.err:empty{display:none}
+.send{align-self:center;font:500 14px 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;background:var(--ink);color:#fafafa;border:1px solid var(--ink);padding:14px 30px;cursor:pointer;transition:background .25s,color .25s}
+.send:hover{background:transparent;color:var(--ink)}
+.send[disabled]{opacity:.5;cursor:wait}
+.fine{text-align:center;font-size:12px;color:var(--muted);margin:-6px 0 0}
+.fine a{color:inherit}
+.thanks{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(24px,2.6vw,30px);margin-top:28px;outline:none}
+@media (max-width:600px){.jf .two{grid-template-columns:1fr}}
+/* faq */
+.faq{max-width:640px;margin:24px auto 0;text-align:left;border-top:1px solid #dcd7d1}
+.faq details{border-bottom:1px solid #dcd7d1}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:16px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:20px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:#3f3b37;max-width:56ch}
 /* what's on, stacked */
 .band .in{flex-direction:column;align-items:center;gap:14px}
 /* what's on, two lines each */
@@ -384,6 +422,47 @@ footer{border-top:1px solid var(--rule);padding:30px max(24px,5vw) 36px;text-ali
 footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10px}
 </style>
 
+<section class="sec col" id="join" aria-labelledby="h-join">
+  <h2 class="mid" id="h-join">Hear what's next</h2>
+  <form class="jf" id="jf" novalidate>
+    <div class="two">
+      <label class="fld"><span>First name <i>*</i></span><input name="entry.1513699901" autocomplete="given-name" required></label>
+      <label class="fld"><span>Last name</span><input name="entry.674431030" autocomplete="family-name"></label>
+    </div>
+    <label class="fld"><span>Email <i>*</i></span><input type="email" name="entry.2048080409" autocomplete="email" required></label>
+    <div class="two">
+      <label class="fld"><span>City</span><input name="entry.1484275829" autocomplete="address-level2"></label>
+      <label class="fld"><span>Company, studio or institution</span><input name="entry.1186279099" autocomplete="organization"></label>
+    </div>
+    <div class="two">
+      <label class="fld"><span>I am a...</span><select name="entry.1548870721"><option value="">Choose one</option><option>Student</option><option>Designer</option><option>Educator</option><option>Studio or team lead</option><option>Just curious</option><option>Other</option></select></label>
+      <label class="fld"><span>My field</span><select name="entry.1810007025"><option value="">Choose one</option><option>Fashion</option><option>Graphic design</option><option>Architecture or interiors</option><option>Film or motion</option><option>Product</option><option>Other</option></select></label>
+    </div>
+    <fieldset class="fld"><legend>I'm interested in</legend><div class="chips"><label class="chip"><input type="checkbox" name="entry.86906170" value="The Living Room"><span>The Living Room</span></label><label class="chip"><input type="checkbox" name="entry.86906170" value="Workshops"><span>Workshops</span></label><label class="chip"><input type="checkbox" name="entry.86906170" value="The Studio"><span>The Studio</span></label><label class="chip"><input type="checkbox" name="entry.86906170" value="Bringing EMY to my institution or team"><span>Bringing EMY to my institution or team</span></label></div></fieldset>
+    <label class="fld"><span>Anything you'd like to tell us?</span><textarea name="entry.2119368260" rows="3"></textarea></label>
+    <label class="consent"><input type="checkbox" name="entry.1512309308" value="Yes, I'd like to receive emails from EMY Design Lab about gatherings, workshops and new dates. I can unsubscribe anytime." required><span>Yes, I'd like to receive emails from EMY Design Lab about gatherings, workshops and new dates. I can unsubscribe anytime. <i>*</i></span></label>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="jfErr" role="alert"></p>
+    <button class="send" type="submit">Keep me posted</button>
+    <p class="fine">Details are kept private. <a href="#privacy">Privacy</a></p>
+  </form>
+  <p class="thanks" id="jfThanks" hidden tabindex="-1">Thank you. We'll be in touch when new dates open.</p>
+</section>
+
+<section class="sec col" id="faq" aria-labelledby="h-faq" style="padding-top:0">
+  <h2 class="mid" id="h-faq">Questions</h2>
+  <div class="faq">
+    <details><summary>What is EMY?</summary><p>EMY Design Lab is where creative intelligence is built. Designers from every discipline meet to learn the stories behind great design, hear how other designers think, and share what each of them sees.</p></details>
+    <details><summary>Who is it for?</summary><p>Anyone who creates with intent, from students still finding their footing to designers with decades behind them. Filmmakers, fashion and graphic designers, architects and makers from fields that rarely meet, along with institutions, studios and teams.</p></details>
+    <details><summary>Do I need experience or a portfolio?</summary><p>No. There are no portfolio reviews and no prerequisites, only a willingness to think in company.</p></details>
+    <details><summary>What is the Living Room?</summary><p>An open gathering built around conversation. Another way of seeing walks in, sometimes a guest, sometimes an idea, and the conversation takes it from there. The first is on Thursday 14 January 2027 at 6pm.</p></details>
+    <details><summary>What is a workshop?</summary><p>A focused session inside one area of practice, moving through every turn of the EMY circle. The first, Design and Story, opens in the new year.</p></details>
+    <details><summary>Can EMY come to our institution, studio or team?</summary><p>Yes. Intensives are shaped around a team, a studio or an institution. Write to <a class="link" href="mailto:hello@emydesignlab.com">hello@emydesignlab.com</a> to begin a conversation.</p></details>
+    <details><summary>How will I hear about new dates?</summary><p>Join the list on this page and we'll let you know as soon as bookings open.</p></details>
+    <details><summary>I have another question.</summary><p>Write to <a class="link" href="mailto:hello@emydesignlab.com">hello@emydesignlab.com</a>. We read everything.</p></details>
+  </div>
+</section>
+
 <section class="sec col" id="enquire" aria-labelledby="h-enq">
   <h2 class="mid" id="h-enq">Begin a conversation</h2>
   <p>Places in the Living Room and Workshops are limited. For bookings and Intensives, get in touch.</p>
@@ -393,17 +472,17 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
 <section class="sec" style="padding-top:0">
   <p class="closing"><span class="one">Design is too intimate for indifference.</span></p>
 </section>
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfxpk_wCNv5vTDZqBU0HXfskeI7kQkFbYFumXuKBwOJW3g8Mw/viewform?embedded=true" width="640" height="2188" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+
 </main>
 
 <footer>
   <svg aria-hidden="true"><use href="#cq"/></svg>
   EMY Design Lab, Vancouver<br>hello@emydesignlab.com
   <p class="soc"><a href="https://www.instagram.com/emydesignlab/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/110927381/" target="_blank" rel="noopener">LinkedIn</a></p>
-  <details class="legal">
+  <details class="legal" id="privacy">
     <summary><span>© 2026 EMY Design Lab. All rights reserved.</span><span class="pv">Privacy</span></summary>
-    <p>EMY keeps things simple. This site has no forms, no cookies and no tracking. When someone emails EMY or books a place through Luma, their name, email address and anything they choose to share are used only to reply, to manage bookings and, for anyone who asks, to share news of what's on. None of it is ever sold or passed on.</p>
-    <p>Bookings are handled by Luma under its own privacy policy, and the fonts on this site are served by Google Fonts, which can see a visitor's IP address. To ask what EMY holds, or to have it deleted, write to hello@emydesignlab.com.</p>
+    <p>EMY keeps things simple. This site sets no cookies and does no tracking. When someone joins the list, emails EMY or books a place through Luma, their name, email address and anything they choose to share are used only to reply, to manage bookings and to share news of what's on. None of it is ever sold or passed on.</p>
+    <p>Sign-ups are stored with Google Forms, bookings are handled by Luma under its own privacy policy, and the fonts on this site are served by Google Fonts, which can see a visitor's IP address. To ask what EMY holds, to unsubscribe, or to have it deleted, write to hello@emydesignlab.com.</p>
   </details>
 </footer>
 
@@ -421,7 +500,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
   btn.addEventListener("click",()=>{const o=dr.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
   dr.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{dr.classList.remove("open");btn.setAttribute("aria-expanded","false")}));
 
-  if(Date.now()>=new Date(2027,0,17).getTime()){
+  if(Date.now()>=new Date(2027,0,15).getTime()){
     document.getElementById("lrWhen").textContent="New dates coming soon";
     const b=document.getElementById("lrBtn");b.textContent="Email to enquire";b.href="mailto:hello@emydesignlab.com?subject=The%20Living%20Room%20enquiry";
   }
@@ -451,7 +530,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
   /* ROOMS: name, line, then any extra detail to show when opened */
   const ROOMS=[
     ["The Living Room","Another way of seeing walks in, sometimes a guest, sometimes an idea, and the conversation takes it from there.",""],
-    ["Workshops","Four hours inside one focus area, moving through every turn of the circle. It is learned by doing.",""],
+    ["Workshops","One focus area, explored through every turn of the circle. It is learned by doing.",""],
     ["Intensives","The circle, taken deep. Longer programs shaped around a team, a school or an institution. By enquiry.",""],
     ["The Studio","Where ideas meet the tools. Ideas travel from script and storyboard to characters, worlds and moving image, with every decision still made by the designer. Added to any Workshop or Intensive.",""],
     ["The Community","Between rooms, the conversation keeps going. A network of designers across disciplines, sharing what they notice and teaming up for work too big to take on alone.",""]
@@ -506,6 +585,34 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
 (function(){const d=document.getElementById("philosophy");if(!d)return;
  d.querySelector(".pclose").addEventListener("click",()=>{d.open=false;d.scrollIntoView({behavior:"smooth",block:"center"})});
  document.querySelectorAll("a[data-open]").forEach(a=>a.addEventListener("click",()=>{d.open=true}));
+})();
+
+(function(){
+  const f=document.getElementById("jf");if(!f)return;
+  const URL_="https://docs.google.com/forms/d/e/1FAIpQLSeVqMtz3aHoiXTyTCsGkY7u70VI3dMmMk-JuIjfFnDKH7KlXA/formResponse";
+  const err=document.getElementById("jfErr"),ok=document.getElementById("jfThanks");
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();err.textContent="";
+    f.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
+    if(f.website.value)return;
+    const fn=f.elements["entry.1513699901"],em=f.elements["entry.2048080409"],cs=f.elements["entry.1512309308"];
+    const miss=[];
+    if(!fn.value.trim()){miss.push("first name");fn.classList.add("bad")}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){miss.push("a valid email");em.classList.add("bad")}
+    if(!cs.checked)miss.push("consent");
+    if(miss.length){err.textContent="Please add "+miss.join(", ").replace(/, ([^,]*)$/," and $1")+".";return}
+    const data=new URLSearchParams();
+    for(const el of f.elements){
+      if(!el.name||!el.name.startsWith("entry."))continue;
+      if(el.type==="checkbox"){if(el.checked)data.append(el.name,el.value)}
+      else if(el.value.trim())data.append(el.name,el.value.trim());
+    }
+    const btn=f.querySelector(".send");btn.disabled=true;btn.textContent="Sending";
+    try{await fetch(URL_,{method:"POST",mode:"no-cors",body:data});
+      f.hidden=true;ok.hidden=false;ok.focus();
+    }catch(x){btn.disabled=false;btn.textContent="Keep me posted";err.textContent="Something went wrong. Please try again, or write to hello@emydesignlab.com.";}
+  });
+  document.querySelectorAll('a[href="#privacy"]').forEach(a=>a.addEventListener("click",()=>{const d=document.getElementById("privacy");if(d)d.open=true}));
 })();
 </script>
 </body>
