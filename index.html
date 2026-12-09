@@ -234,14 +234,14 @@ html{-webkit-tap-highlight-color:transparent}
 .philo{margin-top:34px;text-align:center}
 .philo summary{list-style:none;display:inline-block;cursor:pointer;font-size:14px;font-weight:500;letter-spacing:.02em;padding:12px 22px;border:1px solid var(--ink);transition:background .25s,color .25s}
 .philo summary::-webkit-details-marker{display:none}
-.philo summary:hover{background:var(--ink);color:#fafafa}
+@media (hover:hover){.philo summary:hover{background:var(--ink);color:#fafafa}}
 .philo .cl{display:none}.philo[open] .op{display:none}.philo[open] .cl{display:inline}
 .pbody{text-align:center;padding-top:clamp(36px,5vw,60px);animation:op .5s ease}
 .pbody h2{margin-bottom:20px}
 .pbody p{text-align:center}
 .pdiv{width:40px;height:1px;background:#cfcac4;margin:clamp(40px,5vw,64px) auto}
 .pclose{margin-top:44px;font:500 14px 'Schibsted Grotesk',sans-serif;background:none;border:1px solid var(--ink);padding:12px 22px;cursor:pointer;color:var(--ink)}
-.pclose:hover{background:var(--ink);color:#fafafa}
+@media (hover:hover){.pclose:hover{background:var(--ink);color:#fafafa}}
 @keyframes op{from{opacity:0}to{opacity:1}}
 .closing .pre{display:block;font-family:'Schibsted Grotesk',sans-serif;font-size:clamp(15px,1.5vw,17px);line-height:1.6;color:var(--muted);max-width:44ch;margin:0 auto 22px}
 .closing .one{display:inline-block;white-space:nowrap}
@@ -272,7 +272,8 @@ html{-webkit-tap-highlight-color:transparent}
 .err{min-height:1em;margin:0;font-size:13px;color:#5B1F27}
 .err:empty{display:none}
 .send{align-self:center;font:500 14px 'Schibsted Grotesk',sans-serif;letter-spacing:.02em;background:var(--ink);color:#fafafa;border:1px solid var(--ink);padding:14px 30px;cursor:pointer;transition:background .25s,color .25s}
-.send:hover{background:transparent;color:var(--ink)}
+@media (hover:hover){.send:hover{background:transparent;color:var(--ink)}}
+.send:active{opacity:.85}
 .send[disabled]{opacity:.5;cursor:wait}
 .fine{text-align:center;font-size:12px;color:var(--muted);margin:-6px 0 0}
 .fine a{color:inherit}
@@ -292,7 +293,8 @@ html{-webkit-tap-highlight-color:transparent}
 .band .item{flex-direction:column;align-items:center;gap:2px}
 .band .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:4px 14px}
 /* focus area colours on hover */
-#grid .sq:hover,#grid .sq[aria-expanded=true]{background:var(--c,#111);color:#f4f1ec}
+#grid .sq[aria-expanded=true]{background:var(--c,#111);color:#f4f1ec}
+@media (hover:hover){#grid .sq:hover{background:var(--c,#111);color:#f4f1ec}}
 #grid .sq{transition:background .5s ease,color .5s ease}
 </style>
 <section class="sec col" id="emy" aria-labelledby="h-emy">
@@ -389,7 +391,8 @@ html{-webkit-tap-highlight-color:transparent}
 .sq{aspect-ratio:1;border:0;padding:18px;background:#eeedea;color:var(--ink);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;cursor:pointer;font:inherit;transition:background .25s,color .25s}
 .sq h3{font-size:clamp(19px,1.8vw,24px)}
 .sq .hk{display:none}
-.sq:hover,.sq[aria-expanded=true]{background:#111;color:#fff}
+.sq[aria-expanded=true]{background:#111;color:#fff}
+@media (hover:hover){.sq:hover{background:#111;color:#fff}}
 .sq:hover .hk,.sq[aria-expanded=true] .hk{color:rgba(255,255,255,.75)}
 .detail{grid-column:1 / -1;background:#fff;border-top:1px solid #111;padding:36px max(20px,4vw) 32px;text-align:center;position:relative}
 .detail h3{font-size:clamp(24px,2.6vw,32px)}
@@ -608,9 +611,15 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
       else if(el.value.trim())data.append(el.name,el.value.trim());
     }
     const btn=f.querySelector(".send");btn.disabled=true;btn.textContent="Sending";
-    try{await fetch(URL_,{method:"POST",mode:"no-cors",body:data});
-      f.hidden=true;ok.hidden=false;ok.focus();
-    }catch(x){btn.disabled=false;btn.textContent="Keep me posted";err.textContent="Something went wrong. Please try again, or write to hello@emydesignlab.com.";}
+    /* send through a hidden frame, so nothing waits on Google's reply */
+    let fr=document.getElementById("jfFrame");
+    if(!fr){fr=document.createElement("iframe");fr.name="jfFrame";fr.id="jfFrame";fr.hidden=true;fr.setAttribute("aria-hidden","true");document.body.appendChild(fr);}
+    const out=document.createElement("form");out.method="POST";out.action=URL_;out.target="jfFrame";out.hidden=true;
+    for(const [k,v] of data){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;out.appendChild(i);}
+    document.body.appendChild(out);
+    let done=false;const finish=()=>{if(done)return;done=true;f.hidden=true;ok.hidden=false;ok.focus();out.remove();};
+    fr.onload=finish;setTimeout(finish,2500);
+    out.submit();
   });
   document.querySelectorAll('a[href="#privacy"]').forEach(a=>a.addEventListener("click",()=>{const d=document.getElementById("privacy");if(d)d.open=true}));
 })();
