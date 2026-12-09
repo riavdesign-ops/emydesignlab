@@ -612,14 +612,17 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
     }
     const btn=f.querySelector(".send");btn.disabled=true;btn.textContent="Sending";
     /* send through a hidden frame, so nothing waits on Google's reply */
+    let done=false;const finish=()=>{if(done)return;done=true;f.hidden=true;ok.hidden=false;try{ok.focus()}catch(_){}};
+    setTimeout(finish,2500);
+    try{
     let fr=document.getElementById("jfFrame");
     if(!fr){fr=document.createElement("iframe");fr.name="jfFrame";fr.id="jfFrame";fr.hidden=true;fr.setAttribute("aria-hidden","true");document.body.appendChild(fr);}
     const out=document.createElement("form");out.method="POST";out.action=URL_;out.target="jfFrame";out.hidden=true;
     for(const [k,v] of data){const i=document.createElement("input");i.type="hidden";i.name=k;i.value=v;out.appendChild(i);}
     document.body.appendChild(out);
-    let done=false;const finish=()=>{if(done)return;done=true;f.hidden=true;ok.hidden=false;ok.focus();out.remove();};
-    fr.onload=finish;setTimeout(finish,2500);
+    fr.onload=finish;
     out.submit();
+    }catch(x){}
   });
   document.querySelectorAll('a[href="#privacy"]').forEach(a=>a.addEventListener("click",()=>{const d=document.getElementById("privacy");if(d)d.open=true}));
 })();
