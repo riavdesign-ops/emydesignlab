@@ -98,7 +98,7 @@ a{color:inherit}
 
 <div class="band" id="on" aria-label="What's on">
   <div class="in">
-        <div class="item"><b>The Living Room</b><div class="row"><span id="lrWhen">Thursday 14 January 2027, 6pm</span><a class="luma" id="lrBtn" href="mailto:hello@emydesignlab.com?subject=Booking%3A%20The%20Living%20Room">Book a place</a></div></div>
+        <div class="item"><b>The Living Room</b><div class="row"><span id="lrWhen">Thursday 14 January 2027, 6pm</span><a class="luma" id="lrBtn" href="#join">Book a place</a></div></div>
     <div class="item"><b>Design and Story</b><div class="row"><span>Dates in the new year.</span><a href="#join">Join the list</a></div></div>
   </div>
 </div>
@@ -377,7 +377,7 @@ html{-webkit-tap-highlight-color:transparent}
 <section class="sec col" id="who" aria-labelledby="h-who" style="padding-top:0">
   <h2 class="mid" id="h-who">Who it's for</h2>
   <p>A filmmaker sees time differently from an architect. A musician understands rhythm differently from a graphic designer. A historian reads a chair differently from the person who made it. What happens when those minds share a room?</p>
-  <p>The room is open to anyone who creates with intent, from students still finding their footing to designers with decades behind them, along with the schools, studios and teams that shape them. No portfolio reviews and no prerequisites, only a willingness to think in company.</p>
+  <p>The room is open to anyone who creates with intent, from students still finding their footing to designers with decades behind them, along with the institutions, studios and teams that shape them. No portfolio reviews and no prerequisites, only a willingness to think in company.</p>
   <p class="key">The thinking eye is not inherited. It is built, and it can always be built further.</p>
 </section>
 
@@ -495,6 +495,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
   /* When the Luma page is ready, paste its link here and every "Book a place" will open it. */
   const LUMA_URL="";
   if(LUMA_URL)document.querySelectorAll(".luma").forEach(a=>{a.href=LUMA_URL;a.target="_blank";a.rel="noopener"});
+  document.getElementById("lrBtn").addEventListener("click",()=>{const c=document.querySelector('input[name="entry.86906170"][value="The Living Room"]');if(c)c.checked=true;});
 
   const top=document.getElementById("top"),intro=document.querySelector(".intro");
   const io=new IntersectionObserver(es=>{es.forEach(e=>top.classList.toggle("show",!e.isIntersecting))},{threshold:.15});
@@ -506,7 +507,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
 
   if(Date.now()>=new Date(2027,0,15).getTime()){
     document.getElementById("lrWhen").textContent="New dates coming soon";
-    const b=document.getElementById("lrBtn");b.textContent="Email to enquire";b.href="mailto:hello@emydesignlab.com?subject=The%20Living%20Room%20enquiry";
+    const b=document.getElementById("lrBtn");b.textContent="Join the list";
   }
 
   const FA=[
@@ -535,7 +536,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
   const ROOMS=[
     ["The Living Room","Another way of seeing walks in, sometimes a guest, sometimes an idea, and the conversation takes it from there.",""],
     ["Workshops","One focus area, explored through every turn of the circle. It is learned by doing.",""],
-    ["Intensives","The circle, taken deep. Longer programs shaped around a team, a school or an institution. By enquiry.",""],
+    ["Intensives","The circle, taken deep. Longer programs shaped around a team, a studio or an institution. By enquiry.",""],
     ["The Studio","Where ideas meet the tools. Ideas travel from script and storyboard to characters, worlds and moving image, with every decision still made by the designer. Added to any Workshop or Intensive.",""],
     ["The Community","Between rooms, the conversation keeps going. A network of designers across disciplines, sharing what they notice and teaming up for work too big to take on alone.",""]
   ];
