@@ -75,6 +75,10 @@ a{color:inherit}
 .band b{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:19px}
 .band a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6);font-weight:500}
 .band a:hover{border-color:#fff}
+.band .lrd{width:100%;line-height:1.35}
+.band .lrd i{font-family:'Instrument Serif',Georgia,serif;font-size:18px;color:rgba(244,241,236,.85)}
+.band #lrWho{color:rgba(244,241,236,.75);font-size:13.5px}
+.band #lrWhere{color:rgba(244,241,236,.75)}
 .band .lab{width:100%;font-family:'Reenie Beanie',cursive;font-size:20px;color:rgba(244,241,236,.7);line-height:1}
 </style>
 
@@ -98,7 +102,7 @@ a{color:inherit}
 
 <div class="band" id="on" aria-label="What's on">
   <div class="in">
-        <div class="item"><b>The Living Room</b><div class="row"><span id="lrWhen">Thursday 14 January 2027, 6pm</span><a class="luma" id="lrBtn" href="#join">Book a place</a></div></div>
+        <div class="item lr"><b>The Living Room</b><span class="lrd" id="lrTitle"><i>The making of a creative mind</i></span><span class="lrd" id="lrWho">Jamie Mann and Dillon James Hayes, in conversation with Jason Matlo</span><div class="row"><span id="lrWhen">Thursday 14 January 2027, 6pm</span><span id="lrWhere">Multimodal Media Lab, Gastown</span><a class="luma" id="lrBtn" href="#join">Book a place</a></div></div>
     <div class="item"><b>Design and Story</b><div class="row"><span>Dates in the new year.</span><a href="#join">Join the list</a></div></div>
   </div>
 </div>
@@ -495,6 +499,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
   /* When the Luma page is ready, paste its link here and every "Book a place" will open it. */
   const LUMA_URL="";
   if(LUMA_URL)document.querySelectorAll(".luma").forEach(a=>{a.href=LUMA_URL;a.target="_blank";a.rel="noopener"});
+  document.querySelectorAll('a[href="#join"]').forEach(a=>a.addEventListener("click",e=>{if(a.getAttribute("href")!=="#join")return;const j=document.getElementById("join");if(j){e.preventDefault();j.scrollIntoView({behavior:"smooth",block:"start"});try{history.replaceState(null,"","#join")}catch(_){}}}));
   document.getElementById("lrBtn").addEventListener("click",()=>{const c=document.querySelector('input[name="entry.86906170"][value="The Living Room"]');if(c)c.checked=true;});
 
   const top=document.getElementById("top"),intro=document.querySelector(".intro");
@@ -506,7 +511,7 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
   dr.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{dr.classList.remove("open");btn.setAttribute("aria-expanded","false")}));
 
   if(Date.now()>=new Date(2027,0,15).getTime()){
-    document.getElementById("lrWhen").textContent="New dates coming soon";
+    document.getElementById("lrWhen").textContent="New dates coming soon";["lrTitle","lrWho","lrWhere"].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=true});
     const b=document.getElementById("lrBtn");b.textContent="Join the list";
   }
 
