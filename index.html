@@ -89,7 +89,7 @@ a{color:inherit}
     <a class="enq" href="#join">Join the list</a>
   </div>
   <nav class="drawer" id="drawer" aria-label="Main">
-    <a href="#emy">EMY</a><a href="#philosophy" data-open>The philosophy</a><a href="#eye">The thinking eye</a><a href="#method">The circle</a><a href="#changes">What changes</a><a href="#who">Who it's for</a><a href="#rooms">The rooms</a><a href="#focus">Eight ways in</a><a href="#join">Join the list</a><a href="#faq">Questions</a><a href="#enquire">Begin a conversation</a>
+    <a href="#emy">EMY</a><a href="#philosophy" data-open>The philosophy</a><a href="#eye">The thinking eye</a><a href="#method">The circle</a><a href="#changes">What changes</a><a href="#who">Who it's for</a><a href="#rooms">The rooms</a><a href="#living">The Living Room</a><a href="#focus">Eight ways in</a><a href="#join">Join the list</a><a href="#faq">Questions</a><a href="#enquire">Begin a conversation</a>
   </nav>
 </header>
 
@@ -102,7 +102,7 @@ a{color:inherit}
 
 <div class="band" id="on" aria-label="What's on">
   <div class="in">
-        <div class="item lr"><b>The Living Room</b><span class="lrd" id="lrTitle"><i>The Making of a Creative Mind</i></span><span class="lrd" id="lrWho">Jamie Mann and Dillon James Hayes, in conversation with Jason Matlo</span><div class="row"><span id="lrWhen">Thursday 14 January 2027, 6pm</span><span id="lrWhere">Multimodal Media Lab, Gastown</span><a class="luma" id="lrBtn" href="#join">Book a place</a></div></div>
+        <div class="item lr"><b><a class="lrlink" href="#living" style="border:0;font-weight:400">The Living Room</a></b><span class="lrd" id="lrTitle"><i>The Making of a Creative Mind</i></span><span class="lrd" id="lrWho">Jamie Mann and Dillon James Hayes, in conversation with Jason Matlo</span><div class="row"><span id="lrWhen">Thursday 14 January 2027, 6pm</span><span id="lrWhere">Multimodal Media Lab, Gastown</span><a class="luma" id="lrBtn" href="#join">Book a place</a></div></div>
     <div class="item"><b>Design and Story</b><div class="row"><span>Dates in the new year.</span><a href="#join">Join the list</a></div></div>
   </div>
 </div>
@@ -391,6 +391,35 @@ html{-webkit-tap-highlight-color:transparent}
 <div class="grid g5" id="rgrid"></div>
 </section>
 
+<section class="sec" id="living" aria-labelledby="h-living">
+  <div class="col">
+    <h2 class="mid" id="h-living">The Living Room</h2>
+    <p>Another way of seeing walks in, sometimes a guest, sometimes an idea, and the conversation takes it from there.</p>
+  </div>
+  <div class="lrl" id="lrList"></div>
+</section>
+
+<style>
+.lrl{max-width:1000px;margin:28px auto 0;padding-inline:max(24px,5vw)}
+.lre img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#111}
+.lre .tx{max-width:62ch;margin:26px auto 0}
+.lre .tx p{margin:0 0 14px}
+.lre .meta{border-top:1px solid var(--rule);padding-top:16px;margin-top:20px;font-size:14.5px}
+.lre .meta b{font-weight:500}
+.lre .cta{margin-top:22px;text-align:center}
+.bk{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;padding:13px 26px;border:1px solid var(--ink);transition:background .2s,color .2s}
+@media (hover:hover){.bk:hover{background:#fff;color:var(--ink)}}
+.lrl .lab{font:500 12px/1.4 'Schibsted Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 14px}
+.past{margin-top:56px}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pc h3{font-size:20px;margin:10px 0 2px}
+.pc p{margin:0;font-size:14px;color:var(--muted)}
+.pc details{margin-top:6px;font-size:14px}
+.pc summary{cursor:pointer;font-weight:500}
+@media (max-width:760px){.pg{grid-template-columns:1fr}}
+</style>
+
 <style>
 .grid{max-width:1100px;margin:32px auto 0;padding-inline:max(24px,5vw);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .sq{aspect-ratio:1;border:0;padding:18px;background:#eeedea;color:var(--ink);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;cursor:pointer;font:inherit;transition:background .25s,color .25s}
@@ -496,11 +525,57 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
 
 <script>
 {
-  /* When the Luma page is ready, paste its link here and every "Book a place" will open it. */
-  const LUMA_URL="";
+  /* LIVING ROOMS. To add a new one, copy a block, put the newest at the top, and fill it in.
+     luma: paste the Luma booking link. img: the graphic, saved in the images folder.
+     After its date passes it moves to "Past Living Rooms" by itself. */
+  const LIVING_ROOMS=[
+    {
+      date:"2027-01-14T18:00",
+      title:"The Making of a Creative Mind",
+      img:"images/living-room-2027-01.jpg",
+      alt:"The Making of a Creative Mind, an evening on creative intelligence, with Jamie Mann, Dillon James Hayes and Jason Matlo",
+      luma:"https://luma.com/fkf1z58k",
+      when:"Thursday 14 January 2027, 6pm",
+      where:"Multimodal Media Lab, 375 Water Street, Gastown, Vancouver",
+      text:[
+        "EMY Design Lab, in collaboration with Multimodal Media Lab (MML), invites you to The Living Room, a space for creative conversation.",
+        "Join internationally published fashion photographer Jamie Mann, fashion designer and television personality Dillon James Hayes and acclaimed couturier Jason Matlo as they bring six decades of collective creative experience into one room to explore what makes a creative mind.",
+        "Expect a conversation that ventures beyond fashion and photography into the wider world of creative thinking, storytelling and individual expression.",
+        "It's rare to have all three creatives in the same city, let alone in the same room. This is a conversation not to be missed.",
+        "You don't have to be a designer to join us. Curiosity is an excellent qualification.",
+        "Good conversation rarely ends where it begins."
+      ]
+    }
+  ];
+  const escL=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const lrEnd=r=>new Date(r.date).getTime()+6*3600e3;
+  const lrSorted=[...LIVING_ROOMS].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const nextLR=lrSorted.find(r=>lrEnd(r)>Date.now());
+  const pastLR=lrSorted.filter(r=>lrEnd(r)<=Date.now()).reverse();
+  const LUMA_URL=nextLR&&nextLR.luma?nextLR.luma:"";
+  (()=>{
+    const box=document.getElementById("lrList");if(!box)return;
+    let h="";
+    if(nextLR){
+      const book=nextLR.luma?`<a class="bk" href="${escL(nextLR.luma)}" target="_blank" rel="noopener">Book a place</a>`:`<a class="bk" href="#join" data-lr>Book a place</a>`;
+      h+=`<p class="lab">Next Living Room</p><article class="lre"><img src="${escL(nextLR.img)}" alt="${escL(nextLR.alt)}" loading="lazy"><div class="tx"><h3 style="font-size:clamp(24px,2.6vw,32px);margin:0 0 14px">${escL(nextLR.title)}</h3>${nextLR.text.map(t=>`<p>${escL(t)}</p>`).join("")}<p class="meta"><b>${escL(nextLR.when)}</b><br>${escL(nextLR.where)}</p><p class="cta">${book}</p></div></article>`;
+    }else{
+      h+=`<p class="lab">Next Living Room</p><p style="text-align:center">New dates coming soon. <a class="link" href="#join" data-lr>Join the list</a></p>`;
+    }
+    if(pastLR.length){
+      h+=`<div class="past"><p class="lab">Past Living Rooms</p><div class="pg">${pastLR.map(r=>`<article class="pc"><img src="${escL(r.img)}" alt="${escL(r.alt)}" loading="lazy"><h3>${escL(r.title)}</h3><p>${escL(r.when)}</p><details><summary>Read more</summary>${r.text.map(t=>`<p style="color:var(--ink);margin-top:8px">${escL(t)}</p>`).join("")}</details></article>`).join("")}</div></div>`;
+    }
+    box.innerHTML=h;
+  })();
   if(LUMA_URL)document.querySelectorAll(".luma").forEach(a=>{a.href=LUMA_URL;a.target="_blank";a.rel="noopener"});
-  document.querySelectorAll('a[href="#join"]').forEach(a=>a.addEventListener("click",e=>{if(a.getAttribute("href")!=="#join")return;const j=document.getElementById("join");if(j){e.preventDefault();j.scrollIntoView({behavior:"smooth",block:"start"});try{history.replaceState(null,"","#join")}catch(_){}}}));
-  document.getElementById("lrBtn").addEventListener("click",()=>{const c=document.querySelector('input[name="entry.86906170"][value="The Living Room"]');if(c)c.checked=true;});
+  const tick=v=>{const c=document.querySelector('input[name="entry.86906170"][value="'+v+'"]');if(c)c.checked=true;};
+  const goForm=(interest,msg)=>{if(interest)tick(interest);if(msg){const t=document.querySelector('textarea[name="entry.2119368260"]');if(t&&!t.value)t.value=msg;}const j=document.getElementById("join");if(j){j.scrollIntoView({behavior:"smooth",block:"start"});try{history.replaceState(null,"","#join")}catch(_){}}};
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href="#join"],a[href="#living"],[data-enq]');if(!a)return;
+    if(a.matches("[data-enq]")){e.preventDefault();goForm(a.dataset.int||"",a.dataset.msg||"");return;}
+    if(a.getAttribute("href")==="#living"){const l=document.getElementById("living");if(l){e.preventDefault();l.scrollIntoView({behavior:"smooth",block:"start"});try{history.replaceState(null,"","#living")}catch(_){}}return;}
+    e.preventDefault();goForm((a.id==="lrBtn"||a.hasAttribute("data-lr"))?"The Living Room":"","");
+  });
 
   const top=document.getElementById("top"),intro=document.querySelector(".intro");
   const io=new IntersectionObserver(es=>{es.forEach(e=>top.classList.toggle("show",!e.isIntersecting))},{threshold:.15});
@@ -563,7 +638,13 @@ footer svg{width:32px;height:25px;fill:var(--ink);display:block;margin:0 auto 10
     let lc=getComputedStyle(el).gridTemplateColumns.split(" ").length;
     new ResizeObserver(()=>{const c=getComputedStyle(el).gridTemplateColumns.split(" ").length;if(c!==lc){lc=c;shut()}}).observe(el);
   }
-  const mail=n=>`<p class="da"><a class="link" href="mailto:hello@emydesignlab.com?subject=${encodeURIComponent(n+" enquiry")}">Email to enquire</a></p>`;
+  /* Enquire buttons go to the sign-up form, with the right interest ticked and a note filled in, so every enquiry lands in the form responses. */
+  const ENQ={"Workshops":"Workshops","Intensives":"Bringing EMY to my institution or team","The Studio":"The Studio"};
+  const mail=n=>{
+    if(n==="The Living Room")return `<p class="da"><a class="link" href="#living">See the next Living Room</a></p>`;
+    const it=ENQ[n]||(n.startsWith("Design and")?"Workshops":"");
+    return `<p class="da"><a class="link" href="#join" data-enq data-int="${esc(it)}" data-msg="${esc("I'd like to know more about "+n+".")}">Enquire</a></p>`;
+  };
   const HUES=["#5B1F27","#3F1B3B","#7A5A3B","#2F3329","#5C5829","#3A4656","#86492F","#1C1A19"];
   makeGrid(document.getElementById("grid"),FA,f=>{const c=CURRICULUM[f[0]]||[];return `<h3>${esc(f[0])}</h3><p class="dh">${esc(f[1])}</p><p class="dl">${esc(f[2])}</p>${c.length?`<div class="cur"><h4>Curriculum</h4><ol>${c.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:""}`+mail(f[0])});
   document.querySelectorAll("#grid .sq").forEach((b,k)=>b.style.setProperty("--c",HUES[k]));
